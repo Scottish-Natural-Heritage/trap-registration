@@ -68,6 +68,12 @@ jobs:
         run: |
           npm prune --production
 
+      - name: Show GitHub context
+        run: |
+          echo "event_name=${{ github.event_name }}"
+          echo "ref=${{ github.ref }}"
+          echo "head_ref=${{ github.head_ref }}"
+
       - name: Configure AWS Credentials with OIDC
         uses: aws-actions/configure-aws-credentials@v6.3.0
         with:
